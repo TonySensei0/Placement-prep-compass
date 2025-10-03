@@ -17,9 +17,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-geist-sans)'],
+        sans: ['"Comic Neue"', 'sans-serif'],
         mono: ['var(--font-geist-mono)'],
-        headline: ['"Space Grotesk"', 'sans-serif'],
+        comic: ['"Comic Neue"', 'cursive'],
+        bangers: ['"Bangers"', 'cursive'],
       },
       colors: {
         background: 'hsl(var(--background))',

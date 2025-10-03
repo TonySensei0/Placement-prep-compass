@@ -19,6 +19,7 @@ export const placementPlan: DayPlan[] = [
         ]
       },
       "mern": {
+        "id": "mern-1",
         "task": "JavaScript basics: variables, loops, functions, arrays",
         "resources": [
           {"title": "FreeCodeCamp JS Full Course", "link": "https://www.youtube.com/watch?v=PkZNo7MFNFg"},
@@ -44,6 +45,7 @@ export const placementPlan: DayPlan[] = [
         ]
       },
       "mern": {
+        "id": "mern-2",
         "task": "JavaScript: DOM manipulation mini project",
         "resources": [
           {"title": "FreeCodeCamp DOM Tutorial", "link": "https://www.youtube.com/watch?v=0ik6X4DJKCc"},
@@ -69,6 +71,7 @@ export const placementPlan: DayPlan[] = [
         ]
       },
       "mern": {
+        "id": "mern-3",
         "task": "React Basics: Components, Props, State",
         "resources": [
           {"title": "React Official Tutorial", "link": "https://react.dev/learn"},
@@ -95,6 +98,7 @@ for (let i = 4; i <= 60; i++) {
       ],
     },
     mern: {
+      id: `mern-${i}`,
       task: `MERN Task Day ${i}`,
       resources: [{ title: 'Placeholder Resource', link: '#' }],
     },

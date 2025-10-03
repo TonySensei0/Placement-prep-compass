@@ -9,6 +9,12 @@ interface DSAProblem {
   solution: string;
 }
 
+interface MernTask {
+    id: string;
+    task: string;
+    resources: Resource[];
+}
+
 export interface DayPlan {
   day: number;
   aptitude: {
@@ -19,10 +25,7 @@ export interface DayPlan {
   dsa: {
     problems: DSAProblem[];
   };
-  mern: {
-    task: string;
-    resources: Resource[];
-  } | null;
+  mern: MernTask | null;
 }
 
 export interface UserProgressDay {

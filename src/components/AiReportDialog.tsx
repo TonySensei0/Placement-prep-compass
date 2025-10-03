@@ -59,8 +59,8 @@ export default function AiReportDialog({ progress, allPlans }: AiReportDialogPro
       </Button>
       <DialogContent className="sm:max-w-[600px] max-h-[80vh] flex flex-col">
         <DialogHeader>
-          <DialogTitle className="font-headline text-2xl">Your AI-Powered Report</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-3xl">Your A.I. Report</DialogTitle>
+          <DialogDescription className="font-bold">
             An analysis of your progress, highlighting strengths and areas for improvement.
           </DialogDescription>
         </DialogHeader>
@@ -68,13 +68,13 @@ export default function AiReportDialog({ progress, allPlans }: AiReportDialogPro
           {isLoading ? (
             <div className="flex flex-col items-center justify-center gap-4 py-16">
               <Loader2 className="h-12 w-12 animate-spin text-primary" />
-              <p className="text-muted-foreground">Analyzing your progress...</p>
+              <p className="text-muted-foreground font-bold">Analyzing your progress...</p>
             </div>
           ) : report ? (
-            <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap rounded-md border bg-muted/30 p-4 font-body">
+            <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap rounded-none border-2 border-dashed bg-muted/30 p-4 font-body">
               <p className="font-bold text-primary">{report.progress}</p>
-              <hr className="my-2"/>
-              <p>{report.report}</p>
+              <hr className="my-2 border-border"/>
+              <p className="font-bold">{report.report}</p>
             </div>
           ) : null}
         </div>

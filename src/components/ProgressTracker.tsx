@@ -29,7 +29,7 @@ const chartConfig = {
 };
 
 export default function ProgressTracker({ progress, allPlans }: ProgressTrackerProps) {
-  const overallProgress = useMemo(() => {
+    const overallProgress = useMemo(() => {
     const totalTasks = allPlans.reduce((acc, day) => {
       return acc + 1 + (day.dsa?.problems?.length || 0) + (day.mern ? 1 : 0);
     }, 0);
@@ -40,7 +40,7 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
 
     return totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
   }, [progress, allPlans]);
-
+  
   const categoryProgress = useMemo(() => {
     const { totals, completed } = allPlans.reduce(
       (acc, dayPlan) => {
@@ -65,12 +65,13 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
 
         // MERN
         if (dayPlan.mern) {
-          acc.totals.mern += 1;
-          const taskId = `mern-${dayPlan.day}`;
-          if (dayProgress?.completedTasks.includes(taskId)) {
-            acc.completed.mern++;
-          }
+            acc.totals.mern += 1;
+            const taskId = `mern-${dayPlan.day}`;
+            if (dayProgress?.completedTasks.includes(taskId)) {
+                acc.completed.mern++;
+            }
         }
+
 
         return acc;
       },
@@ -87,48 +88,50 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
     ];
   }, [progress, allPlans]);
 
+
   return (
-    <div className="h-full bg-background p-4 flex flex-col gap-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Overall Progress</CardTitle>
+    <div className="h-full bg-background p-2 flex flex-col gap-2">
+      <Card className="comic-panel">
+        <CardHeader className="p-2">
+          <CardTitle className="text-2xl">Overall Progress</CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="flex items-center gap-4">
-             <Progress value={overallProgress} className="h-3" />
+        <CardContent className="p-2">
+          <div className="flex items-center gap-2">
+             <Progress value={overallProgress} className="h-4 border-2 border-border" />
              <span className="font-bold text-lg">{Math.round(overallProgress)}%</span>
           </div>
         </CardContent>
       </Card>
       
-      <Card>
-        <CardHeader>
-          <CardTitle>Category Breakdown</CardTitle>
-           <CardDescription>Percentage of tasks completed in each category.</CardDescription>
+      <Card className="comic-panel">
+        <CardHeader className="p-2">
+          <CardTitle className="text-2xl">Category Breakdown</CardTitle>
+           <CardDescription>Tasks completed in each category.</CardDescription>
         </CardHeader>
-        <CardContent>
-          <ChartContainer config={chartConfig} className="min-h-[150px] w-full">
-              <BarChart accessibilityLayer data={categoryProgress} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
-                  <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false}/>
+        <CardContent className="p-2">
+          <ChartContainer config={chartConfig} className="min-h-[120px] w-full">
+              <BarChart accessibilityLayer data={categoryProgress} margin={{ top: 20, right: 0, bottom: 0, left: 0 }}>
+                  <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} className="font-bold"/>
                   <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`}/>
                   <Tooltip 
                       content={<ChartTooltipContent 
                           formatter={(value) => `${Math.round(Number(value))}%`} 
                           cursor={false}
+                          className="comic-panel !bg-background !p-1"
                       />} 
                   />
-                  <Bar dataKey="value" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="value" radius={0} strokeWidth={2} stroke="hsl(var(--border))"/>
               </BarChart>
           </ChartContainer>
         </CardContent>
       </Card>
 
-      <Card className="flex-1 flex flex-col">
-        <CardHeader>
-          <CardTitle>AI-Powered Insights</CardTitle>
-          <CardDescription>Get a personalized report on your performance.</CardDescription>
+      <Card className="comic-panel flex-1 flex flex-col">
+        <CardHeader className="p-2">
+          <CardTitle className="text-2xl">A.I. Insights</CardTitle>
+          <CardDescription>Your personalized performance report!</CardDescription>
         </CardHeader>
-        <CardContent className="flex-1 flex items-end">
+        <CardContent className="p-2 flex-1 flex items-end">
           <AiReportDialog progress={progress} allPlans={allPlans} />
         </CardContent>
       </Card>

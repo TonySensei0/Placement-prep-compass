@@ -72,11 +72,11 @@ export default function Home() {
   const currentProgress = progress[selectedDay] || { completedTasks: [], notes: '' };
 
   return (
-    <div className="flex h-screen w-full flex-col bg-muted/40">
+    <div className="flex h-[calc(100vh-16px)] w-full flex-col">
       <Header />
-      <main className="flex-1">
-         <ResizablePanelGroup direction="horizontal" className="h-full">
-          <ResizablePanel defaultSize={20} minSize={15} maxSize={25}>
+      <main className="flex-1 overflow-hidden">
+         <ResizablePanelGroup direction="horizontal" className="h-full" style={{borderWidth: 0}}>
+          <ResizablePanel defaultSize={25} minSize={20} maxSize={30} className="border-r-2 border-border">
             <Sidebar 
               allPlans={placementPlan}
               selectedDay={selectedDay}
@@ -84,7 +84,7 @@ export default function Home() {
             />
           </ResizablePanel>
           <ResizableHandle withHandle />
-          <ResizablePanel defaultSize={55}>
+          <ResizablePanel defaultSize={50} className="border-r-2 border-border">
              <TasksDisplay
                 plan={currentPlan}
                 progress={currentProgress}
