@@ -64,7 +64,7 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
           }
         });
         if (dayPlan.mern) {
-          if(dayProgress.completedTasks.includes(`mern-${dayPlan.day}`)){
+          if(dayProgress.completedTasks.includes(dayPlan.mern.id)){
               completed.mern++;
           }
         }
