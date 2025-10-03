@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import useLocalStorage from '@/hooks/use-local-storage';
 import { placementPlan } from '@/lib/data';
 import type { UserProgress } from '@/types';
@@ -22,14 +22,14 @@ export default function Home() {
   const [selectedDay, setSelectedDay] = useState(1);
   const [isClient, setIsClient] = useState(false);
 
-  useState(() => {
+  useEffect(() => {
     setIsClient(true);
   }, []);
 
   const handleTaskToggle = (day: number, taskId: string) => {
     setProgress(prev => {
       const newProgress = { ...prev };
-      const dayKey = `day-${day}`;
+      const dayKey = day;
       const dayProgress = newProgress[dayKey] || { completedTasks: [], notes: '' };
       const taskIndex = dayProgress.completedTasks.indexOf(taskId);
 
@@ -46,7 +46,7 @@ export default function Home() {
   const handleNotesChange = (day: number, notes: string) => {
     setProgress(prev => {
       const newProgress = { ...prev };
-      const dayKey = `day-${day}`;
+      const dayKey = day;
       const dayProgress = newProgress[dayKey] || { completedTasks: [], notes: '' };
       dayProgress.notes = notes;
       newProgress[dayKey] = dayProgress;
@@ -69,7 +69,7 @@ export default function Home() {
   }
 
   const currentPlan = placementPlan.find(p => p.day === selectedDay)!;
-  const currentProgress = progress[`day-${selectedDay}`] || { completedTasks: [], notes: '' };
+  const currentProgress = progress[selectedDay] || { completedTasks: [], notes: '' };
 
   return (
     <div className="flex h-screen w-full flex-col bg-muted/40">

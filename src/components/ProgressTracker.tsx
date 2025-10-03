@@ -13,11 +13,27 @@ interface ProgressTrackerProps {
   allPlans: DayPlan[];
 }
 
+const chartConfig = {
+  aptitude: {
+    label: 'Aptitude',
+    color: 'hsl(var(--chart-1))',
+  },
+  dsa: {
+    label: 'DSA',
+    color: 'hsl(var(--chart-2))',
+  },
+  mern: {
+    label: 'MERN',
+    color: 'hsl(var(--chart-3))',
+  },
+};
+
+
 export default function ProgressTracker({ progress, allPlans }: ProgressTrackerProps) {
   
   const overallProgress = useMemo(() => {
     const totalTasks = allPlans.reduce((acc, day) => {
-        return acc + 1 + day.dsa.problems.length + (day.mern ? 1 : 0);
+        return acc + 1 + day.dsa.problems.length + (day.mern ? day.mern.length : 0);
     }, 0);
 
     const completedTasks = Object.values(progress).reduce((acc, dayProgress) => {
@@ -32,11 +48,11 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
     let completed = { aptitude: 0, dsa: 0, mern: 0 };
 
     allPlans.forEach(dayPlan => {
-      const dayProgress = progress[`day-${dayPlan.day}`];
+      const dayProgress = progress[dayPlan.day];
       
-      totals.aptitude += 1;
+      totals.aptitude += 1; // Assuming 1 aptitude task per day
       totals.dsa += dayPlan.dsa.problems.length;
-      if (dayPlan.mern) totals.mern += 1;
+      if (dayPlan.mern) totals.mern += dayPlan.mern.length;
 
       if (dayProgress) {
         if (dayProgress.completedTasks.includes(`apt-${dayPlan.day}`)) {
@@ -47,17 +63,21 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
             completed.dsa++;
           }
         });
-        if (dayPlan.mern && dayProgress.completedTasks.includes(`mern-${dayPlan.day}`)) {
-            completed.mern++;
+        if (dayPlan.mern) {
+            dayPlan.mern.forEach(task => {
+                if(dayProgress.completedTasks.includes(task.id)){
+                    completed.mern++;
+                }
+            })
         }
       }
     });
 
-    return {
-      aptitude: totals.aptitude > 0 ? (completed.aptitude / totals.aptitude) * 100 : 0,
-      dsa: totals.dsa > 0 ? (completed.dsa / totals.dsa) * 100 : 0,
-      mern: totals.mern > 0 ? (completed.mern / totals.mern) * 100 : 0,
-    }
+    return [
+        { name: 'Aptitude', value: totals.aptitude > 0 ? (completed.aptitude / totals.aptitude) * 100 : 0, fill: 'var(--color-aptitude)' },
+        { name: 'DSA', value: totals.dsa > 0 ? (completed.dsa / totals.dsa) * 100 : 0, fill: 'var(--color-dsa)' },
+        { name: 'MERN', value: totals.mern > 0 ? (completed.mern / totals.mern) * 100 : 0, fill: 'var(--color-mern)' }
+    ]
   }, [progress, allPlans]);
 
   return (
@@ -77,29 +97,22 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
       <Card>
         <CardHeader>
           <CardTitle>Category Breakdown</CardTitle>
+           <CardDescription>Percentage of tasks completed in each category.</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-                <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-green-400">Aptitude</span>
-                    <span className="text-sm font-semibold">{Math.round(categoryProgress.aptitude)}%</span>
-                </div>
-                <Progress value={categoryProgress.aptitude} className="h-2 [&>*]:bg-green-400" />
-            </div>
-            <div className="flex flex-col gap-1">
-                <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-blue-400">DSA</span>
-                    <span className="text-sm font-semibold">{Math.round(categoryProgress.dsa)}%</span>
-                </div>
-                <Progress value={categoryProgress.dsa} className="h-2 [&>*]:bg-blue-400" />
-            </div>
-            <div className="flex flex-col gap-1">
-                <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-orange-400">MERN</span>
-                    <span className="text-sm font-semibold">{Math.round(categoryProgress.mern)}%</span>
-                </div>
-                <Progress value={categoryProgress.mern} className="h-2 [&>*]:bg-orange-400" />
-            </div>
+        <CardContent>
+            <ChartContainer config={chartConfig} className="min-h-[150px] w-full">
+                <BarChart accessibilityLayer data={categoryProgress} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false}/>
+                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`}/>
+                    <Tooltip 
+                        content={<ChartTooltipContent 
+                            formatter={(value) => `${Math.round(Number(value))}%`} 
+                            cursor={false}
+                        />} 
+                    />
+                    <Bar dataKey="value" radius={[4, 4, 0, 0]} />
+                </BarChart>
+            </ChartContainer>
         </CardContent>
       </Card>
 
