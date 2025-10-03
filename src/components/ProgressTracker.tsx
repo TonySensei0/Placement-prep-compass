@@ -127,7 +127,7 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
         <CardHeader>
           <CardTitle>AI-Powered Insights</CardTitle>
           <CardDescription>Get a personalized report on your performance.</CardDescription>
-        </Header>
+        </CardHeader>
         <CardContent className="flex-1 flex items-end">
           <AiReportDialog progress={progress} allPlans={allPlans} />
         </CardContent>
