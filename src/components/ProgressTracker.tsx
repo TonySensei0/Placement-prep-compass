@@ -31,7 +31,7 @@ const chartConfig = {
 export default function ProgressTracker({ progress, allPlans }: ProgressTrackerProps) {
   const overallProgress = useMemo(() => {
     const totalTasks = allPlans.reduce((acc, day) => {
-      return acc + 1 + day.dsa.problems.length + (day.mern ? 1 : 0);
+      return acc + 1 + (day.dsa?.problems?.length || 0) + (day.mern ? 1 : 0);
     }, 0);
 
     const completedTasks = Object.values(progress).reduce((acc, dayProgress) => {
@@ -49,7 +49,9 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
       const dayProgress = progress[dayPlan.day];
       
       totals.aptitude += 1;
-      totals.dsa += dayPlan.dsa.problems.length;
+      if (dayPlan.dsa && dayPlan.dsa.problems) {
+        totals.dsa += dayPlan.dsa.problems.length;
+      }
       if (dayPlan.mern) {
         totals.mern += 1;
       }
@@ -58,17 +60,17 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
         if (dayProgress.completedTasks.includes(`apt-${dayPlan.day}`)) {
           completed.aptitude++;
         }
-        dayPlan.dsa.problems.forEach(task => {
+        dayPlan.dsa?.problems?.forEach(task => {
           const taskId = task.title.toLowerCase().replace(/ /g, '-');
           if (dayProgress.completedTasks.includes(taskId)) {
             completed.dsa++;
           }
         });
         if (dayPlan.mern) {
-            const taskId = `mern-${dayPlan.day}`;
-            if(dayProgress.completedTasks.includes(taskId)){
-                completed.mern++;
-            }
+          const taskId = `mern-${dayPlan.day}`;
+          if(dayProgress.completedTasks.includes(taskId)){
+              completed.mern++;
+          }
         }
       }
     });
