@@ -28,18 +28,16 @@ const chartConfig = {
   },
 };
 
-
 export default function ProgressTracker({ progress, allPlans }: ProgressTrackerProps) {
-  
   const overallProgress = useMemo(() => {
     const totalTasks = allPlans.reduce((acc, day) => {
-        return acc + 1 + day.dsa.problems.length + (day.mern ? 1 : 0);
+      return acc + 1 + day.dsa.problems.length + (day.mern ? 1 : 0);
     }, 0);
 
     const completedTasks = Object.values(progress).reduce((acc, dayProgress) => {
-        return acc + dayProgress.completedTasks.length;
+      return acc + dayProgress.completedTasks.length;
     }, 0);
-    
+
     return totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
   }, [progress, allPlans]);
 
@@ -52,29 +50,33 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
       
       totals.aptitude += 1;
       totals.dsa += dayPlan.dsa.problems.length;
-      if (dayPlan.mern) totals.mern += 1;
+      if (dayPlan.mern) {
+        totals.mern += 1;
+      }
 
       if (dayProgress) {
         if (dayProgress.completedTasks.includes(`apt-${dayPlan.day}`)) {
           completed.aptitude++;
         }
         dayPlan.dsa.problems.forEach(task => {
-          if (dayProgress.completedTasks.includes(task.title.toLowerCase().replace(/ /g, '-'))) {
+          const taskId = task.title.toLowerCase().replace(/ /g, '-');
+          if (dayProgress.completedTasks.includes(taskId)) {
             completed.dsa++;
           }
         });
         if (dayPlan.mern) {
-          if(dayProgress.completedTasks.includes(dayPlan.mern.id)){
-              completed.mern++;
-          }
+            const taskId = `mern-${dayPlan.day}`;
+            if(dayProgress.completedTasks.includes(taskId)){
+                completed.mern++;
+            }
         }
       }
     });
 
     return [
-        { name: 'Aptitude', value: totals.aptitude > 0 ? (completed.aptitude / totals.aptitude) * 100 : 0, fill: 'var(--color-aptitude)' },
-        { name: 'DSA', value: totals.dsa > 0 ? (completed.dsa / totals.dsa) * 100 : 0, fill: 'var(--color-dsa)' },
-        { name: 'MERN', value: totals.mern > 0 ? (completed.mern / totals.mern) * 100 : 0, fill: 'var(--color-mern)' }
+      { name: 'Aptitude', value: totals.aptitude > 0 ? (completed.aptitude / totals.aptitude) * 100 : 0, fill: 'var(--color-aptitude)' },
+      { name: 'DSA', value: totals.dsa > 0 ? (completed.dsa / totals.dsa) * 100 : 0, fill: 'var(--color-dsa)' },
+      { name: 'MERN', value: totals.mern > 0 ? (completed.mern / totals.mern) * 100 : 0, fill: 'var(--color-mern)' }
     ];
   }, [progress, allPlans]);
 
