@@ -42,38 +42,43 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
   }, [progress, allPlans]);
 
   const categoryProgress = useMemo(() => {
-    let totals = { aptitude: 0, dsa: 0, mern: 0 };
-    let completed = { aptitude: 0, dsa: 0, mern: 0 };
+    const { totals, completed } = allPlans.reduce(
+      (acc, dayPlan) => {
+        const dayProgress = progress[dayPlan.day];
 
-    allPlans.forEach(dayPlan => {
-      const dayProgress = progress[dayPlan.day];
-      
-      totals.aptitude += 1;
-      if (dayPlan.dsa && dayPlan.dsa.problems) {
-        totals.dsa += dayPlan.dsa.problems.length;
-      }
-      if (dayPlan.mern) {
-        totals.mern += 1;
-      }
-
-      if (dayProgress) {
-        if (dayProgress.completedTasks.includes(`apt-${dayPlan.day}`)) {
-          completed.aptitude++;
+        // Aptitude
+        acc.totals.aptitude += 1;
+        if (dayProgress?.completedTasks.includes(`apt-${dayPlan.day}`)) {
+          acc.completed.aptitude++;
         }
-        dayPlan.dsa?.problems?.forEach(task => {
-          const taskId = task.title.toLowerCase().replace(/ /g, '-');
-          if (dayProgress.completedTasks.includes(taskId)) {
-            completed.dsa++;
-          }
-        });
+
+        // DSA
+        if (dayPlan.dsa?.problems) {
+          acc.totals.dsa += dayPlan.dsa.problems.length;
+          dayPlan.dsa.problems.forEach(task => {
+            const taskId = task.title.toLowerCase().replace(/ /g, '-');
+            if (dayProgress?.completedTasks.includes(taskId)) {
+              acc.completed.dsa++;
+            }
+          });
+        }
+
+        // MERN
         if (dayPlan.mern) {
+          acc.totals.mern += 1;
           const taskId = `mern-${dayPlan.day}`;
-          if(dayProgress.completedTasks.includes(taskId)){
-              completed.mern++;
+          if (dayProgress?.completedTasks.includes(taskId)) {
+            acc.completed.mern++;
           }
         }
+
+        return acc;
+      },
+      {
+        totals: { aptitude: 0, dsa: 0, mern: 0 },
+        completed: { aptitude: 0, dsa: 0, mern: 0 },
       }
-    });
+    );
 
     return [
       { name: 'Aptitude', value: totals.aptitude > 0 ? (completed.aptitude / totals.aptitude) * 100 : 0, fill: 'var(--color-aptitude)' },
