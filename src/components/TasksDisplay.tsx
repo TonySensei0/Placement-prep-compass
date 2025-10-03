@@ -1,97 +1,161 @@
 'use client';
 
-import type { DayPlan, UserProgress, Task, AptitudeTask } from '@/types';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
-import TaskCategoryCard from './TaskCategoryCard';
-import { AptitudeIcon, DsaIcon, MernIcon } from './icons';
+import type { DayPlan, UserProgressDay } from '@/types';
+import { BrainCircuit, Code2, ExternalLink, ServerCog } from 'lucide-react';
 
 interface TasksDisplayProps {
-  selectedDay: number;
-  setSelectedDay: (day: number) => void;
   plan: DayPlan;
-  allPlans: DayPlan[];
-  progress: UserProgress[string];
+  progress: UserProgressDay;
   onTaskToggle: (day: number, taskId: string) => void;
   onNotesChange: (day: number, notes: string) => void;
 }
 
 export default function TasksDisplay({
-  selectedDay,
-  setSelectedDay,
   plan,
-  allPlans,
   progress,
   onTaskToggle,
   onNotesChange,
 }: TasksDisplayProps) {
+  const { day, aptitude, dsa, mern } = plan;
 
-  const handleDayChange = (day: string) => {
-    setSelectedDay(parseInt(day, 10));
-  };
-  
   return (
-    <div className="flex flex-col gap-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <h2 className="font-headline text-3xl font-bold tracking-tight">Day {selectedDay}</h2>
-            <Select onValueChange={handleDayChange} value={String(selectedDay)}>
-              <SelectTrigger className="w-full sm:w-[180px]">
-                <SelectValue placeholder="Select Day" />
-              </SelectTrigger>
-              <SelectContent>
-                {allPlans.map(p => (
-                  <SelectItem key={p.day} value={String(p.day)}>
-                    Day {p.day}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-        </div>
-      
-      <div className="grid gap-6">
-        <TaskCategoryCard
-          title="Aptitude"
-          icon={<AptitudeIcon className="h-6 w-6" />}
-          tasks={[plan.aptitude]}
-          color="hsl(var(--chart-1))"
-          day={selectedDay}
-          completedTasks={progress.completedTasks}
-          onTaskToggle={onTaskToggle}
-          isAptitude={true}
-        />
-        <TaskCategoryCard
-          title="Data Structures & Algorithms"
-          icon={<DsaIcon className="h-6 w-6" />}
-          tasks={plan.dsa}
-          color="hsl(var(--chart-2))"
-          day={selectedDay}
-          completedTasks={progress.completedTasks}
-          onTaskToggle={onTaskToggle}
-        />
-        <TaskCategoryCard
-          title="MERN Stack"
-          icon={<MernIcon className="h-6 w-6" />}
-          tasks={plan.mern}
-          color="hsl(var(--chart-3))"
-          day={selectedDay}
-          completedTasks={progress.completedTasks}
-          onTaskToggle={onTaskToggle}
-        />
+    <div className="h-full flex flex-col p-6 bg-background overflow-y-auto">
+      <div className="mb-6">
+        <h1 className="text-4xl font-bold font-headline">Day {day}</h1>
+        <p className="text-muted-foreground">
+          Focus on today's tasks to build a strong foundation.
+        </p>
       </div>
-      
-      <div>
-        <h3 className="font-headline text-2xl font-semibold mb-3">Notes & Revisions</h3>
+
+      <Accordion type="multiple" defaultValue={['aptitude', 'dsa', 'mern']} className="w-full space-y-4">
+        {/* Aptitude Section */}
+        <AccordionItem value="aptitude" className="border-l-4 border-green-500 bg-muted/20 rounded-lg px-4">
+          <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+            <div className="flex items-center gap-3">
+              <BrainCircuit className="h-6 w-6 text-green-500" />
+              Aptitude: {aptitude.topic}
+            </div>
+          </AccordionTrigger>
+          <AccordionContent className="pt-2">
+            <p className="text-muted-foreground mb-4">{aptitude.description}</p>
+            <div className="flex items-center gap-4 mb-4">
+              <Checkbox
+                id={`apt-${day}`}
+                checked={progress.completedTasks.includes(`apt-${day}`)}
+                onCheckedChange={() => onTaskToggle(day, `apt-${day}`)}
+                className="h-5 w-5"
+              />
+              <label htmlFor={`apt-${day}`} className="font-medium">
+                Mark as completed
+              </label>
+            </div>
+            <div className="space-y-2">
+              <h4 className="font-semibold">Resources:</h4>
+              {aptitude.resources.map((res, index) => (
+                <Button asChild variant="link" key={index} className="p-0 h-auto justify-start">
+                  <a href={res.link} target="_blank" rel="noopener noreferrer">
+                    {res.title} <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              ))}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+
+        {/* DSA Section */}
+        <AccordionItem value="dsa" className="border-l-4 border-blue-500 bg-muted/20 rounded-lg px-4">
+          <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+            <div className="flex items-center gap-3">
+              <Code2 className="h-6 w-6 text-blue-500" />
+              Data Structures & Algorithms
+            </div>
+          </AccordionTrigger>
+          <AccordionContent className="pt-2 space-y-4">
+            {dsa.problems.map((problem) => {
+              const problemId = problem.title.toLowerCase().replace(/ /g, '-');
+              return (
+                <div key={problemId} className="p-3 bg-background rounded-md">
+                   <div className="flex items-center gap-4 mb-2">
+                      <Checkbox
+                        id={problemId}
+                        checked={progress.completedTasks.includes(problemId)}
+                        onCheckedChange={() => onTaskToggle(day, problemId)}
+                        className="h-5 w-5"
+                      />
+                      <label htmlFor={problemId} className="font-medium text-base flex-1">
+                        {problem.title}
+                      </label>
+                    </div>
+                    <div className="flex gap-2 pl-9">
+                         <Button asChild variant="outline" size="sm">
+                            <a href={problem.leetcode} target="_blank" rel="noopener noreferrer">
+                                LeetCode <ExternalLink className="ml-2 h-3 w-3" />
+                            </a>
+                        </Button>
+                        <Button asChild variant="outline" size="sm">
+                            <a href={problem.solution} target="_blank" rel="noopener noreferrer">
+                                Solution <ExternalLink className="ml-2 h-3 w-3" />
+                            </a>
+                        </Button>
+                    </div>
+                </div>
+              );
+            })}
+          </AccordionContent>
+        </AccordionItem>
+
+        {/* MERN Section */}
+        {mern && (
+        <AccordionItem value="mern" className="border-l-4 border-orange-500 bg-muted/20 rounded-lg px-4">
+          <AccordionTrigger className="text-xl font-semibold hover:no-underline">
+            <div className="flex items-center gap-3">
+              <ServerCog className="h-6 w-6 text-orange-500" />
+              MERN Stack: {mern.task}
+            </div>
+          </AccordionTrigger>
+          <AccordionContent className="pt-2">
+            <div className="flex items-center gap-4 mb-4">
+                <Checkbox
+                    id={`mern-${day}`}
+                    checked={progress.completedTasks.includes(`mern-${day}`)}
+                    onCheckedChange={() => onTaskToggle(day, `mern-${day}`)}
+                    className="h-5 w-5"
+                />
+                <label htmlFor={`mern-${day}`} className="font-medium">
+                    Mark as completed
+                </label>
+            </div>
+            <div className="space-y-2">
+              <h4 className="font-semibold">Resources:</h4>
+              {mern.resources.map((res, index) => (
+                 <Button asChild variant="link" key={index} className="p-0 h-auto justify-start">
+                    <a href={res.link} target="_blank" rel="noopener noreferrer">
+                        {res.title} <ExternalLink className="ml-2 h-4 w-4" />
+                    </a>
+                </Button>
+              ))}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+        )}
+      </Accordion>
+
+      <div className="mt-8">
+        <h3 className="text-2xl font-semibold font-headline mb-3">Notes & Revisions</h3>
         <Textarea
-          placeholder="Jot down concepts you struggled with or things to revise..."
+          placeholder="Jot down concepts you struggled with or things to revise for today..."
           value={progress.notes}
-          onChange={(e) => onNotesChange(selectedDay, e.target.value)}
-          className="min-h-[150px] bg-card"
+          onChange={(e) => onNotesChange(day, e.target.value)}
+          className="min-h-[150px] bg-muted/20 text-base"
         />
       </div>
     </div>

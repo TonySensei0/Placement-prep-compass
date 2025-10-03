@@ -1,26 +1,35 @@
-export interface Task {
-  id: string;
-  text: string;
+interface Resource {
+  title: string;
   link: string;
 }
 
-export interface AptitudeTask {
-  id: string;
-  topic: string;
-  link: string;
+interface DSAProblem {
+  title: string;
+  leetcode: string;
+  solution: string;
 }
 
 export interface DayPlan {
   day: number;
-  aptitude: AptitudeTask;
-  dsa: Task[];
-  mern: Task[];
-  timeSlot: string;
+  aptitude: {
+    topic: string;
+    description: string;
+    resources: Resource[];
+  };
+  dsa: {
+    problems: DSAProblem[];
+  };
+  mern: {
+    task: string;
+    resources: Resource[];
+  } | null;
+}
+
+export interface UserProgressDay {
+  completedTasks: string[];
+  notes: string;
 }
 
 export interface UserProgress {
-  [day: string]: {
-    completedTasks: string[];
-    notes: string;
-  };
+  [dayKey: string]: UserProgressDay;
 }
