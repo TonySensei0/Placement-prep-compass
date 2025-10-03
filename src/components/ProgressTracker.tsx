@@ -3,8 +3,8 @@
 import { useMemo } from 'react';
 import type { UserProgress, DayPlan } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend } from 'recharts';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import AiReportDialog from './AiReportDialog';
 import { Progress } from './ui/progress';
 
@@ -33,7 +33,7 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
   
   const overallProgress = useMemo(() => {
     const totalTasks = allPlans.reduce((acc, day) => {
-        return acc + 1 + day.dsa.problems.length + (day.mern ? day.mern.length : 0);
+        return acc + 1 + day.dsa.problems.length + (day.mern ? 1 : 0);
     }, 0);
 
     const completedTasks = Object.values(progress).reduce((acc, dayProgress) => {
@@ -50,9 +50,9 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
     allPlans.forEach(dayPlan => {
       const dayProgress = progress[dayPlan.day];
       
-      totals.aptitude += 1; // Assuming 1 aptitude task per day
+      totals.aptitude += 1;
       totals.dsa += dayPlan.dsa.problems.length;
-      if (dayPlan.mern) totals.mern += dayPlan.mern.length;
+      if (dayPlan.mern) totals.mern += 1;
 
       if (dayProgress) {
         if (dayProgress.completedTasks.includes(`apt-${dayPlan.day}`)) {
@@ -64,11 +64,9 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
           }
         });
         if (dayPlan.mern) {
-            dayPlan.mern.forEach(task => {
-                if(dayProgress.completedTasks.includes(task.id)){
-                    completed.mern++;
-                }
-            })
+          if(dayProgress.completedTasks.includes(`mern-${dayPlan.day}`)){
+              completed.mern++;
+          }
         }
       }
     });
@@ -77,7 +75,7 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
         { name: 'Aptitude', value: totals.aptitude > 0 ? (completed.aptitude / totals.aptitude) * 100 : 0, fill: 'var(--color-aptitude)' },
         { name: 'DSA', value: totals.dsa > 0 ? (completed.dsa / totals.dsa) * 100 : 0, fill: 'var(--color-dsa)' },
         { name: 'MERN', value: totals.mern > 0 ? (completed.mern / totals.mern) * 100 : 0, fill: 'var(--color-mern)' }
-    ]
+    ];
   }, [progress, allPlans]);
 
   return (
@@ -100,19 +98,19 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
            <CardDescription>Percentage of tasks completed in each category.</CardDescription>
         </CardHeader>
         <CardContent>
-            <ChartContainer config={chartConfig} className="min-h-[150px] w-full">
-                <BarChart accessibilityLayer data={categoryProgress} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
-                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false}/>
-                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`}/>
-                    <Tooltip 
-                        content={<ChartTooltipContent 
-                            formatter={(value) => `${Math.round(Number(value))}%`} 
-                            cursor={false}
-                        />} 
-                    />
-                    <Bar dataKey="value" radius={[4, 4, 0, 0]} />
-                </BarChart>
-            </ChartContainer>
+          <ChartContainer config={chartConfig} className="min-h-[150px] w-full">
+              <BarChart accessibilityLayer data={categoryProgress} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+                  <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false}/>
+                  <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`}/>
+                  <Tooltip 
+                      content={<ChartTooltipContent 
+                          formatter={(value) => `${Math.round(Number(value))}%`} 
+                          cursor={false}
+                      />} 
+                  />
+                  <Bar dataKey="value" radius={[4, 4, 0, 0]} />
+              </BarChart>
+          </ChartContainer>
         </CardContent>
       </Card>
 
@@ -120,7 +118,7 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
         <CardHeader>
           <CardTitle>AI-Powered Insights</CardTitle>
           <CardDescription>Get a personalized report on your performance.</CardDescription>
-        </CardHeader>
+        </Header>
         <CardContent className="flex-1 flex items-end">
           <AiReportDialog progress={progress} allPlans={allPlans} />
         </CardContent>
