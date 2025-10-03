@@ -16,25 +16,28 @@ function formatTaskCompletionData(progress: UserProgress, plan: DayPlan[]): stri
     
     // Aptitude
     totalAptitude++;
-    if (dayProgress?.completedTasks.includes(dayPlan.aptitude.id)) {
+    if (dayProgress?.completedTasks.includes(`apt-${dayPlan.day}`)) {
       completedAptitude++;
     }
 
     // DSA
-    totalDsa += dayPlan.dsa.length;
-    dayPlan.dsa.forEach(task => {
-      if (dayProgress?.completedTasks.includes(task.id)) {
+    totalDsa += dayPlan.dsa.problems.length;
+    dayPlan.dsa.problems.forEach(task => {
+      const taskId = task.title.toLowerCase().replace(/ /g, '-');
+      if (dayProgress?.completedTasks.includes(taskId)) {
         completedDsa++;
       }
     });
 
     // MERN
-    totalMern += dayPlan.mern.length;
-    dayPlan.mern.forEach(task => {
-      if (dayProgress?.completedTasks.includes(task.id)) {
-        completedMern++;
-      }
-    });
+    if (dayPlan.mern) {
+      totalMern += dayPlan.mern.length;
+      dayPlan.mern.forEach(task => {
+        if (dayProgress?.completedTasks.includes(task.id)) {
+          completedMern++;
+        }
+      });
+    }
   });
   
   return `
@@ -56,7 +59,7 @@ export async function getAiReport(progress: UserProgress, plan: DayPlan[]) {
   const taskCompletionData = formatTaskCompletionData(progress, plan);
   const notes = formatNotes(progress);
 
-  const totalTasks = plan.reduce((acc, day) => acc + 1 + day.dsa.length + day.mern.length, 0);
+  const totalTasks = plan.reduce((acc, day) => acc + 1 + day.dsa.problems.length + (day.mern ? day.mern.length : 0), 0);
   const completedTasks = Object.values(progress).reduce((acc, day) => acc + day.completedTasks.length, 0);
 
   if (completedTasks === 0 && !notes.trim()) {
