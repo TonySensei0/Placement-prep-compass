@@ -78,7 +78,7 @@ export default function TasksDisplay({
       <Accordion type="multiple" defaultValue={['aptitude', 'dsa', 'mern']} className="w-full space-y-4">
         {/* Aptitude Section */}
         <motion.div custom={0} initial="hidden" animate="visible" variants={sectionVariants}>
-          <AccordionItem value="aptitude" className="border rounded-lg">
+          <AccordionItem value="aptitude" className="border rounded-lg bg-card">
             <AccordionTrigger className="text-lg font-semibold hover:no-underline px-4 py-3">
               <div className="flex items-center gap-3">
                 <BrainCircuit className="h-6 w-6 text-muted-foreground" />
@@ -110,7 +110,7 @@ export default function TasksDisplay({
 
         {/* DSA Section */}
         <motion.div custom={1} initial="hidden" animate="visible" variants={sectionVariants}>
-        <AccordionItem value="dsa" className="border rounded-lg">
+        <AccordionItem value="dsa" className="border rounded-lg bg-card">
           <AccordionTrigger className="text-lg font-semibold hover:no-underline px-4 py-3">
             <div className="flex items-center gap-3">
               <Code2 className="h-6 w-6 text-muted-foreground" />
@@ -121,7 +121,7 @@ export default function TasksDisplay({
             {dsa.problems.map((problem) => {
               const problemId = problem.title.toLowerCase().replace(/ /g, '-');
               return (
-                <div key={problemId} className="p-3 bg-background/50 rounded-md border">
+                <div key={problemId} className="p-3 bg-background rounded-md border">
                    <TaskCheckbox
                       id={problemId}
                       day={day}
@@ -151,7 +151,7 @@ export default function TasksDisplay({
         {/* MERN Section */}
         {mern && (
         <motion.div custom={2} initial="hidden" animate="visible" variants={sectionVariants}>
-        <AccordionItem value="mern" className="border rounded-lg">
+        <AccordionItem value="mern" className="border rounded-lg bg-card">
           <AccordionTrigger className="text-lg font-semibold hover:no-underline px-4 py-3">
             <div className="flex items-center gap-3">
               <ServerCog className="h-6 w-6 text-muted-foreground" />
@@ -159,7 +159,7 @@ export default function TasksDisplay({
             </div>
           </AccordionTrigger>
           <AccordionContent className="p-4 pt-2 space-y-3 border-t">
-             <div className="p-3 bg-background/50 rounded-md border">
+             <div className="p-3 bg-background rounded-md border">
                   <TaskCheckbox
                       id={`mern-${day}`}
                       day={day}
@@ -190,7 +190,7 @@ export default function TasksDisplay({
           placeholder="Jot down concepts you struggled with or things to revise..."
           value={progress.notes}
           onChange={(e) => onNotesChange(day, e.target.value)}
-          className="min-h-[150px] bg-background text-sm rounded-lg"
+          className="min-h-[150px] bg-card text-sm rounded-lg"
         />
       </motion.div>
     </div>

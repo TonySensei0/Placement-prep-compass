@@ -6,9 +6,7 @@ import { placementPlan } from '@/lib/data';
 import type { UserProgress } from '@/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import TasksDisplay from '@/components/TasksDisplay';
-import ProgressTracker from '@/components/ProgressTracker';
 import Sidebar from '@/components/Sidebar';
-import Header from '@/components/Header';
 import {
   ResizableHandle,
   ResizablePanel,
@@ -72,32 +70,23 @@ export default function Home() {
   const currentProgress = progress[selectedDay] || { completedTasks: [], notes: '' };
 
   return (
-    <div className="flex h-screen w-full flex-col">
-      <Header />
-      <main className="flex-1 overflow-hidden border-t">
-         <ResizablePanelGroup direction="horizontal" className="h-full">
-          <ResizablePanel defaultSize={20} minSize={15} maxSize={25}>
-            <Sidebar 
-              allPlans={placementPlan}
-              selectedDay={selectedDay}
-              setSelectedDay={setSelectedDay}
-            />
-          </ResizablePanel>
-          <ResizableHandle withHandle />
-          <ResizablePanel defaultSize={55}>
-             <TasksDisplay
-                plan={currentPlan}
-                progress={currentProgress}
-                onTaskToggle={handleTaskToggle}
-                onNotesChange={handleNotesChange}
-              />
-          </ResizablePanel>
-          <ResizableHandle withHandle />
-          <ResizablePanel defaultSize={25} minSize={20} maxSize={30}>
-            <ProgressTracker progress={progress} allPlans={placementPlan} />
-          </ResizablePanel>
-        </ResizablePanelGroup>
-      </main>
-    </div>
+    <ResizablePanelGroup direction="horizontal" className="h-full items-stretch">
+      <ResizablePanel defaultSize={20} minSize={15} maxSize={25}>
+        <Sidebar 
+          allPlans={placementPlan}
+          selectedDay={selectedDay}
+          setSelectedDay={setSelectedDay}
+        />
+      </ResizablePanel>
+      <ResizableHandle withHandle />
+      <ResizablePanel defaultSize={80}>
+          <TasksDisplay
+            plan={currentPlan}
+            progress={currentProgress}
+            onTaskToggle={handleTaskToggle}
+            onNotesChange={handleNotesChange}
+          />
+      </ResizablePanel>
+    </ResizablePanelGroup>
   );
 }
