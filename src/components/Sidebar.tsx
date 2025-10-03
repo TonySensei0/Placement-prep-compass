@@ -16,25 +16,26 @@ export default function Sidebar({
   setSelectedDay,
 }: SidebarProps) {
   return (
-    <div className="h-full bg-card text-card-foreground">
-      <div className="p-2">
-        <h2 className="text-4xl">60-Day Plan</h2>
-        <p className="text-sm text-muted-foreground">Select a day!</p>
+    <div className="h-full bg-background text-card-foreground border-r">
+      <div className="p-4">
+        <h2 className="text-lg font-semibold">60-Day Plan</h2>
+        <p className="text-sm text-muted-foreground">Select a day to begin.</p>
       </div>
-      <ScrollArea className="h-[calc(100%-76px)]">
-        <div className="p-2 space-y-1">
+      <ScrollArea className="h-[calc(100%-88px)]">
+        <div className="p-4 space-y-1">
           {allPlans.map((plan) => (
             <button
               key={plan.day}
               onClick={() => setSelectedDay(plan.day)}
               className={cn(
-                "w-full text-left p-2 rounded-none transition-colors flex items-center justify-between border-2 border-border font-bold",
+                "w-full text-left p-2 rounded-md transition-colors flex items-center justify-between text-sm font-medium",
                 selectedDay === plan.day
-                  ? "bg-primary text-primary-foreground shadow-[2px_2px_0px_hsl(var(--border))]"
-                  : "bg-card hover:bg-accent/20"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-transparent hover:bg-accent"
               )}
             >
               <span>Day {plan.day}</span>
+              <span className="text-xs text-muted-foreground">{plan.dsa.problems[0].title.substring(0,15)}...</span>
             </button>
           ))}
         </div>

@@ -90,48 +90,48 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
 
 
   return (
-    <div className="h-full bg-background p-2 flex flex-col gap-2">
-      <Card className="comic-panel">
-        <CardHeader className="p-2">
-          <CardTitle className="text-2xl">Overall Progress</CardTitle>
+    <div className="h-full bg-background/50 p-4 flex flex-col gap-6">
+      <Card className="bg-transparent border-0 shadow-none">
+        <CardHeader className="p-0">
+          <CardTitle className="text-lg font-semibold">Overall Progress</CardTitle>
         </CardHeader>
-        <CardContent className="p-2">
-          <div className="flex items-center gap-2">
-             <Progress value={overallProgress} className="h-4 border-2 border-border" />
-             <span className="font-bold text-lg">{Math.round(overallProgress)}%</span>
+        <CardContent className="p-0 pt-4">
+          <div className="flex items-center gap-4">
+             <Progress value={overallProgress} className="h-2" />
+             <span className="font-semibold text-lg text-muted-foreground">{Math.round(overallProgress)}%</span>
           </div>
         </CardContent>
       </Card>
       
-      <Card className="comic-panel">
-        <CardHeader className="p-2">
-          <CardTitle className="text-2xl">Category Breakdown</CardTitle>
-           <CardDescription>Tasks completed in each category.</CardDescription>
+      <Card className="bg-transparent border-0 shadow-none">
+        <CardHeader className="p-0">
+          <CardTitle className="text-lg font-semibold">Category Breakdown</CardTitle>
+           <CardDescription className="text-sm">Tasks completed in each category.</CardDescription>
         </CardHeader>
-        <CardContent className="p-2">
-          <ChartContainer config={chartConfig} className="min-h-[120px] w-full">
-              <BarChart accessibilityLayer data={categoryProgress} margin={{ top: 20, right: 0, bottom: 0, left: 0 }}>
-                  <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} className="font-bold"/>
-                  <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`}/>
+        <CardContent className="p-0 pt-4">
+          <ChartContainer config={chartConfig} className="h-[120px] w-full">
+              <BarChart accessibilityLayer data={categoryProgress} margin={{ top: 0, right: 0, bottom: 0, left: -20 }}>
+                  <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false}/>
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}%`}/>
                   <Tooltip 
                       content={<ChartTooltipContent 
                           formatter={(value) => `${Math.round(Number(value))}%`} 
                           cursor={false}
-                          className="comic-panel !bg-background !p-1"
+                          className="bg-background"
                       />} 
                   />
-                  <Bar dataKey="value" radius={0} strokeWidth={2} stroke="hsl(var(--border))"/>
+                  <Bar dataKey="value" radius={4} />
               </BarChart>
           </ChartContainer>
         </CardContent>
       </Card>
 
-      <Card className="comic-panel flex-1 flex flex-col">
-        <CardHeader className="p-2">
-          <CardTitle className="text-2xl">A.I. Insights</CardTitle>
-          <CardDescription>Your personalized performance report!</CardDescription>
+      <Card className="bg-transparent border-0 shadow-none flex-1 flex flex-col">
+        <CardHeader className="p-0">
+          <CardTitle className="text-lg font-semibold">A.I. Insights</CardTitle>
+          <CardDescription>Your personalized performance report.</CardDescription>
         </CardHeader>
-        <CardContent className="p-2 flex-1 flex items-end">
+        <CardContent className="p-0 pt-4 flex-1 flex items-end">
           <AiReportDialog progress={progress} allPlans={allPlans} />
         </CardContent>
       </Card>

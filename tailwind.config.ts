@@ -1,5 +1,7 @@
 import type {Config} from 'tailwindcss';
 
+const { fontFamily } = require("tailwindcss/defaultTheme")
+
 export default {
   darkMode: ['class'],
   content: [
@@ -17,10 +19,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Comic Neue"', 'sans-serif'],
-        mono: ['var(--font-geist-mono)'],
-        comic: ['"Comic Neue"', 'cursive'],
-        bangers: ['"Bangers"', 'cursive'],
+        sans: ["var(--font-geist-sans)", ...fontFamily.sans],
+        mono: ["var(--font-geist-mono)", ...fontFamily.mono],
       },
       colors: {
         background: 'hsl(var(--background))',

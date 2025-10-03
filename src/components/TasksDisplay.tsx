@@ -26,9 +26,9 @@ const TaskCheckbox = ({ id, day, isChecked, onToggle, label }: { id: string, day
       id={id}
       checked={isChecked}
       onCheckedChange={() => onToggle(day, id)}
-      className="task-item-checkbox h-6 w-6 rounded-none border-2 border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+      className="task-item-checkbox h-5 w-5 rounded-sm border-2"
     />
-    <label htmlFor={id} className="task-item-label font-bold text-base flex-1 cursor-pointer">
+    <label htmlFor={id} className="task-item-label font-medium text-sm flex-1 cursor-pointer">
       {label}
     </label>
   </div>
@@ -49,15 +49,15 @@ export default function TasksDisplay({
       opacity: 1,
       y: 0,
       transition: {
-        delay: i * 0.1,
-        duration: 0.5,
+        delay: i * 0.05,
+        duration: 0.3,
         ease: "easeOut"
       }
     })
   };
 
   return (
-    <div className="h-full flex flex-col p-2 bg-background overflow-y-auto">
+    <div className="h-full flex flex-col p-6 bg-background overflow-y-auto">
       <AnimatePresence mode="wait">
         <motion.div 
           key={day}
@@ -66,27 +66,27 @@ export default function TasksDisplay({
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="mb-4 p-2">
-            <h1 className="text-5xl">Day {day}</h1>
-            <p className="text-muted-foreground font-bold">
-              Let's do this! One step at a time.
+          <div className="mb-8">
+            <h1 className="text-4xl font-bold tracking-tight">Day {day}</h1>
+            <p className="text-muted-foreground">
+              Stay focused, stay consistent.
             </p>
           </div>
         </motion.div>
       </AnimatePresence>
 
-      <Accordion type="multiple" defaultValue={['aptitude', 'dsa', 'mern']} className="w-full space-y-2">
+      <Accordion type="multiple" defaultValue={['aptitude', 'dsa', 'mern']} className="w-full space-y-4">
         {/* Aptitude Section */}
         <motion.div custom={0} initial="hidden" animate="visible" variants={sectionVariants}>
-          <AccordionItem value="aptitude" className="comic-panel p-2">
-            <AccordionTrigger className="text-2xl font-bold hover:no-underline">
+          <AccordionItem value="aptitude" className="border rounded-lg">
+            <AccordionTrigger className="text-lg font-semibold hover:no-underline px-4 py-3">
               <div className="flex items-center gap-3">
-                <BrainCircuit className="h-8 w-8 text-green-500" />
+                <BrainCircuit className="h-6 w-6 text-muted-foreground" />
                 Aptitude: {aptitude.topic}
               </div>
             </AccordionTrigger>
-            <AccordionContent className="pt-2">
-              <p className="text-muted-foreground mb-4 font-bold">{aptitude.description}</p>
+            <AccordionContent className="p-4 border-t">
+              <p className="text-muted-foreground mb-4 text-sm">{aptitude.description}</p>
               <TaskCheckbox
                 id={`apt-${day}`}
                 day={day}
@@ -94,12 +94,12 @@ export default function TasksDisplay({
                 onToggle={onTaskToggle}
                 label="Mark as completed"
               />
-              <div className="space-y-1 mt-2 pl-9">
-                <h4 className="font-bold text-sm">Resources:</h4>
+              <div className="space-y-1 mt-4 pl-8">
+                <h4 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">Resources:</h4>
                 {aptitude.resources.map((res, index) => (
-                  <Button asChild variant="link" key={index} className="p-0 h-auto justify-start text-muted-foreground hover:text-primary font-bold">
+                  <Button asChild variant="link" key={index} className="p-0 h-auto justify-start text-muted-foreground hover:text-primary font-medium text-sm">
                     <a href={res.link} target="_blank" rel="noopener noreferrer">
-                      {res.title} <ExternalLink className="ml-2 h-4 w-4" />
+                      {res.title} <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
                     </a>
                   </Button>
                 ))}
@@ -110,18 +110,18 @@ export default function TasksDisplay({
 
         {/* DSA Section */}
         <motion.div custom={1} initial="hidden" animate="visible" variants={sectionVariants}>
-        <AccordionItem value="dsa" className="comic-panel p-2">
-          <AccordionTrigger className="text-2xl font-bold hover:no-underline">
+        <AccordionItem value="dsa" className="border rounded-lg">
+          <AccordionTrigger className="text-lg font-semibold hover:no-underline px-4 py-3">
             <div className="flex items-center gap-3">
-              <Code2 className="h-8 w-8 text-blue-500" />
+              <Code2 className="h-6 w-6 text-muted-foreground" />
               Data Structures & Algos
             </div>
           </AccordionTrigger>
-          <AccordionContent className="pt-2 space-y-2">
+          <AccordionContent className="p-4 pt-2 space-y-3 border-t">
             {dsa.problems.map((problem) => {
               const problemId = problem.title.toLowerCase().replace(/ /g, '-');
               return (
-                <div key={problemId} className="p-2 bg-background/50 border-2 border-dashed border-border/50">
+                <div key={problemId} className="p-3 bg-background/50 rounded-md border">
                    <TaskCheckbox
                       id={problemId}
                       day={day}
@@ -129,15 +129,15 @@ export default function TasksDisplay({
                       onToggle={onTaskToggle}
                       label={problem.title}
                     />
-                    <div className="flex gap-2 mt-2 pl-9">
-                         <Button asChild variant="outline" size="sm" className="rounded-none border-2 font-bold">
+                    <div className="flex gap-2 mt-3 pl-8">
+                         <Button asChild variant="secondary" size="sm">
                             <a href={problem.leetcode} target="_blank" rel="noopener noreferrer">
-                                LeetCode <ExternalLink className="ml-2 h-3 w-3" />
+                                LeetCode <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
                             </a>
                         </Button>
-                        <Button asChild variant="outline" size="sm" className="rounded-none border-2 font-bold">
+                        <Button asChild variant="ghost" size="sm">
                             <a href={problem.solution} target="_blank" rel="noopener noreferrer">
-                                Solution <ExternalLink className="ml-2 h-3 w-3" />
+                                Solution <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
                             </a>
                         </Button>
                     </div>
@@ -151,15 +151,15 @@ export default function TasksDisplay({
         {/* MERN Section */}
         {mern && (
         <motion.div custom={2} initial="hidden" animate="visible" variants={sectionVariants}>
-        <AccordionItem value="mern" className="comic-panel p-2">
-          <AccordionTrigger className="text-2xl font-bold hover:no-underline">
+        <AccordionItem value="mern" className="border rounded-lg">
+          <AccordionTrigger className="text-lg font-semibold hover:no-underline px-4 py-3">
             <div className="flex items-center gap-3">
-              <ServerCog className="h-8 w-8 text-orange-500" />
+              <ServerCog className="h-6 w-6 text-muted-foreground" />
               MERN Stack
             </div>
           </AccordionTrigger>
-          <AccordionContent className="pt-2 space-y-2">
-             <div className="p-2 bg-background/50 border-2 border-dashed border-border/50">
+          <AccordionContent className="p-4 pt-2 space-y-3 border-t">
+             <div className="p-3 bg-background/50 rounded-md border">
                   <TaskCheckbox
                       id={`mern-${day}`}
                       day={day}
@@ -167,12 +167,12 @@ export default function TasksDisplay({
                       onToggle={onTaskToggle}
                       label={mern.task}
                     />
-                  <div className="space-y-1 mt-2 pl-9">
-                    <h4 className="font-bold text-sm">Resources:</h4>
+                  <div className="space-y-1 mt-4 pl-8">
+                    <h4 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">Resources:</h4>
                     {mern.resources.map((res, index) => (
-                      <Button asChild variant="link" key={index} className="p-0 h-auto justify-start text-muted-foreground hover:text-primary font-bold">
+                      <Button asChild variant="link" key={index} className="p-0 h-auto justify-start text-muted-foreground hover:text-primary font-medium text-sm">
                           <a href={res.link} target="_blank" rel="noopener noreferrer">
-                              {res.title} <ExternalLink className="ml-2 h-4 w-4" />
+                              {res.title} <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
                           </a>
                       </Button>
                     ))}
@@ -184,13 +184,13 @@ export default function TasksDisplay({
         )}
       </Accordion>
 
-      <motion.div custom={3} initial="hidden" animate="visible" variants={sectionVariants} className="mt-4">
-        <h3 className="text-3xl p-2">Notes & Revisions</h3>
+      <motion.div custom={3} initial="hidden" animate="visible" variants={sectionVariants} className="mt-6">
+        <h3 className="text-lg font-semibold mb-2">Notes & Revisions</h3>
         <Textarea
-          placeholder="Jot down concepts you struggled with or things to revise for today..."
+          placeholder="Jot down concepts you struggled with or things to revise..."
           value={progress.notes}
           onChange={(e) => onNotesChange(day, e.target.value)}
-          className="min-h-[150px] bg-card text-base border-2 border-border rounded-none shadow-[4px_4px_0px_hsl(var(--border))] focus:ring-0 focus:shadow-[6px_6px_0px_hsl(var(--primary))] focus:border-primary transition-all duration-200"
+          className="min-h-[150px] bg-background text-sm rounded-lg"
         />
       </motion.div>
     </div>
