@@ -1,4 +1,4 @@
-# Firebase Studio
+# THIS IS A BEGGINER PROJECT TO LEARN MERN, APTITUDE, AND DSA 
 
 This is a NextJS starter in Firebase Studio.
 
