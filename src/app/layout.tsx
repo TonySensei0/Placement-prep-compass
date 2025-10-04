@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`antialiased font-sans ${inter.variable}`}>
+      <body className={`antialiased font-sans ${inter.variable} bg-background`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

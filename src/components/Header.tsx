@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Compass, Book, BarChart, Moon, Sun } from "lucide-react";
+import { Compass, Book, BarChart, Moon, Sun, Map, GitMerge, BrainCircuit } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { cn } from '@/lib/utils';
@@ -11,6 +11,8 @@ const navItems = [
   { href: '/', label: 'Dashboard', icon: Compass },
   { href: '/resources', label: 'Resources', icon: Book },
   { href: '/insights', label: 'Insights', icon: BarChart },
+  { href: '/roadmaps', label: 'Roadmaps', icon: GitMerge },
+  { href: '/mind-maps', label: 'Mind Maps', icon: BrainCircuit },
 ];
 
 export default function Header() {
@@ -18,7 +20,7 @@ export default function Header() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <header className="flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6 shrink-0">
+    <header className="flex h-16 items-center gap-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4 md:px-6 shrink-0 sticky top-0 z-50">
       <Link href="/" className="flex items-center gap-2 font-semibold">
         <Compass className="h-6 w-6 text-primary" />
         <span className="">Prep Compass</span>
@@ -30,7 +32,7 @@ export default function Header() {
             href={item.href}
             className={cn(
               "transition-colors hover:text-foreground",
-              pathname === item.href ? "text-foreground" : "text-muted-foreground"
+              pathname === item.href ? "text-foreground font-medium" : "text-muted-foreground"
             )}
           >
             {item.label}
