@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import { motion, AnimatePresence } from "framer-motion";
@@ -223,7 +224,7 @@ const mindMapsData = [
           name: 'Data Interpretation', 
           children: [
             { name: 'Tables' },
-            { name_ 'Bar Graphs' },
+            { name: 'Bar Graphs' },
             { name: 'Pie Charts' },
             { name: 'Line Graphs' },
           ]
