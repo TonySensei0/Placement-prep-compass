@@ -2,7 +2,8 @@
 'use client';
 import { useState } from 'react';
 import { motion, AnimatePresence } from "framer-motion";
-import { Share2, BrainCircuit, Component, PlusCircle, MinusCircle } from 'lucide-react';
+import { Share2, BrainCircuit, Component, PlusCircle, MinusCircle, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const mindMapsData = [
   {
@@ -34,6 +35,10 @@ const mindMapsData = [
           children: [
             { name: 'Frontend Intermediate', children: [{name: 'JavaScript'}, {name: 'DOM Manipulation'}, {name: 'Tailwind'}] },
             { name: 'React', children: [{name: 'React Complete Course'}, {name: 'React in TypeScript'}, {name: 'Redux'}] },
+            { name: 'Blog Posts', children: [
+                { name: 'GfG: ReactJS', link: 'https://www.geeksforgeeks.org/reactjs-tutorials/' },
+              ]
+            },
           ] 
         },
         {
@@ -176,6 +181,10 @@ const mindMapsData = [
             { name: 'Greedy Algorithms' },
             { name: 'Backtracking' },
             { name: 'Divide and Conquer' },
+             { name: 'Blog Posts', children: [
+                { name: 'GfG: DSA', link: 'https://www.geeksforgeeks.org/data-structures/' },
+              ]
+            },
           ]
         }
       ],
@@ -201,27 +210,29 @@ const mindMapsData = [
           children: [
             { name: 'Number System', children: [
               { name: 'Tips', children: [{name: 'Master divisibility rules'}, {name: 'Understand unit digits'}] },
-              { name: 'Formulas', children: [{name: 'Sum of n numbers'}, {name: 'Prime factorization'}] }
+              { name: 'Formulas', children: [{name: 'Sum of n numbers: n(n+1)/2'}, {name: 'Sum of squares: n(n+1)(2n+1)/6'}] }
             ]},
             { name: 'Percentages', children: [
               { name: 'Tips', children: [{name: 'Memorize fraction to % conversion'}, {name: 'Use successive percentage change formula'}] },
-              { name: 'Identify', children: [{name: 'Look for words like "increase by", "reduction", "% of"'}] }
+              { name: 'Identify', children: [{name: 'Look for words like "increase by", "reduction", "% of"'}] },
+              { name: 'Formulas', children: [{name: 'x is what % of y: (x/y)*100'}]}
             ]},
             { name: 'Profit & Loss', children: [
               { name: 'Tips', children: [{name: 'Always calculate on CP unless specified'}, {name: 'Understand markup vs discount'}] },
-              { name: 'Formulas', children: [{name: 'Profit %'}, {name: 'Loss %'}, {name: 'SP = CP * (1 + P%)'}] }
+              { name: 'Formulas', children: [{name: 'Profit % = (Profit/CP)*100'}, {name: 'Loss % = (Loss/CP)*100'}, {name: 'SP = CP * (1 + P%)'}] }
             ]},
             { name: 'Time, Speed & Distance', children: [
               { name: 'Tips', children: [{name: 'Ensure units are consistent'}, {name: 'Average speed formula is tricky'}] },
-              { name: 'Shortcuts', children: [{name: 'Relative speed for trains/boats'}] }
+              { name: 'Shortcuts', children: [{name: 'Relative speed for trains/boats'}] },
+              { name: 'Formulas', children: [{name: 'Speed = Distance / Time'}]}
             ]},
             { name: 'Time & Work', children: [
               { name: 'Tips', children: [{name: 'Use the LCM method for efficiency'}, {name: 'Relate work to wages'}] },
-              { name: 'Formulas', children: [{name: 'Work = Rate x Time'}] }
+              { name: 'Formulas', children: [{name: 'Work = Rate x Time'}, {name: 'M1*D1*H1/W1 = M2*D2*H2/W2'}] }
             ]},
             { name: 'Permutations & Combinations', children: [
               { name: 'Identify', children: [{name: 'Permutation = Arrangement (order matters)'}, {name: 'Combination = Selection (order doesn\'t matter)'}] },
-              { name: 'Formulas', children: [{name: 'nPr'}, {name: 'nCr'}] }
+              { name: 'Formulas', children: [{name: 'nPr = n!/(n-r)!' }, {name: 'nCr = n!/(r!(n-r)!)'}] }
             ]},
           ] 
         },
@@ -294,13 +305,31 @@ const Node = ({ node, level = 0 }: { node: any, level?: number }) => {
 
   const isCenter = level === 0;
 
+  if (node.link) {
+    return (
+      <motion.div
+        variants={nodeVariants}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+        className="relative flex items-center gap-2"
+      >
+        <Button asChild variant="link" className="p-0 h-auto justify-start text-muted-foreground hover:text-primary font-medium text-sm">
+          <a href={node.link} target="_blank" rel="noopener noreferrer">
+            {node.name} <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+          </a>
+        </Button>
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       variants={nodeVariants}
       initial="hidden"
       animate="visible"
       exit="exit"
-      className={`relative flex flex-col items-center gap-2 ${isCenter ? '' : 'ml-8'}`}
+      className={`relative flex flex-col items-start gap-2 ${isCenter ? '' : 'ml-8'}`}
     >
       <div
         onClick={toggleOpen}
