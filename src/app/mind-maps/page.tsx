@@ -71,92 +71,107 @@ const mindMapsData = [
     icon: <Share2 className="h-8 w-8 text-green-400" />,
     description: 'Visualizing how data is organized, managed, and stored for efficient problem-solving.',
     mapData: {
-      name: 'DSA',
+      name: 'Data Structures',
       children: [
         {
-          name: 'Arrays & Hashing',
+          name: 'Arrays',
           children: [
-            { name: 'Two Sum' },
-            { name: 'Contains Duplicate' },
-            { name: 'Valid Anagram' },
-            { name: 'Group Anagrams' },
-            { name: 'Top K Frequent Elements' },
-            { name: 'Product of Array Except Self' },
+            { name: 'Basic Operations' },
+            { name: 'Dynamic Arrays' },
           ],
         },
         {
-          name: 'Two Pointers',
+          name: 'Strings',
           children: [
-            { name: 'Valid Palindrome' },
-            { name: '3Sum' },
-            { name: 'Container With Most Water' },
-          ],
-        },
-        {
-          name: 'Sliding Window',
-          children: [
-            { name: 'Best Time to Buy and Sell Stock' },
-            { name: 'Longest Substring Without Repeating Characters' },
-            { name: 'Minimum Window Substring' },
-          ],
-        },
-        {
-          name: 'Stack',
-          children: [
-            { name: 'Valid Parentheses' },
-            { name: 'Min Stack' },
-            { name: 'Daily Temperatures' },
-          ],
-        },
-        {
-          name: 'Binary Search',
-          children: [
-            { name: 'Search Rotated Sorted Array' },
-            { name: 'Find Minimum in Rotated Sorted Array' },
-            { name: 'Time Based Key-Value Store' },
+            { name: 'String Manipulation' },
+            { name: 'Pattern Searching (KMP)' },
           ],
         },
         {
           name: 'Linked List',
           children: [
-            { name: 'Reverse Linked List' },
-            { name: 'Merge Two Sorted Lists' },
-            { name: 'Linked List Cycle' },
-            { name: 'Remove Nth Node From End of List' },
+            { name: 'Singly Linked List' },
+            { name: 'Doubly Linked List' },
+            { name: 'Circular Linked List' },
+          ],
+        },
+        {
+          name: 'Stack',
+          children: [
+            { name: 'LIFO Principle' },
+            { name: 'Implementation (Array, LL)' },
+          ],
+        },
+        {
+          name: 'Queue',
+          children: [
+            { name: 'FIFO Principle' },
+            { name: 'Implementation (Array, LL)' },
+            { name: 'Priority Queue' },
+            { name: 'Deque' },
           ],
         },
         {
           name: 'Trees',
           children: [
-            { name: 'Invert Binary Tree' },
-            { name: 'Maximum Depth of Binary Tree' },
-            { name: 'Same Tree' },
-            { name: 'Subtree of Another Tree' },
-            { name: 'Lowest Common Ancestor of a BST' },
-            { name: 'Binary Tree Level Order Traversal' },
-            { name: 'Validate Binary Search Tree' },
-            { name: 'Kth Smallest Element in a BST' },
+            { name: 'Binary Tree' },
+            { name: 'Binary Search Tree (BST)' },
+            { name: 'AVL Tree' },
+            { name: 'Red-Black Tree' },
+            { name: 'Heap', children: [{ name: 'Min-Heap' }, { name: 'Max-Heap' }] },
+            { name: 'Trie' },
           ],
         },
         {
           name: 'Graphs',
           children: [
-            { name: 'Number of Islands' },
-            { name: 'Clone Graph' },
-            { name: 'Course Schedule' },
-            { name: 'Pacific Atlantic Water Flow' },
+            { name: 'Representation', children: [{ name: 'Adjacency Matrix' }, { name: 'Adjacency List' }] },
+            { name: 'Traversal', children: [{ name: 'Breadth-First Search (BFS)' }, { name: 'Depth-First Search (DFS)' }] },
+            { name: 'Shortest Path', children: [{ name: 'Dijkstra\'s Algorithm' }, { name: 'Bellman-Ford' }] },
+            { name: 'Minimum Spanning Tree', children: [{ name: 'Prim\'s Algorithm' }, { name: 'Kruskal\'s Algorithm' }] },
           ],
         },
         {
-          name: 'Dynamic Programming',
+          name: 'Hashing',
           children: [
-            { name: 'Climbing Stairs' },
-            { name: 'Coin Change' },
-            { name: 'Longest Increasing Subsequence' },
-            { name: 'House Robber' },
-            { name: 'Word Break' },
+            { name: 'Hash Functions' },
+            { name: 'Collision Handling' },
           ],
         },
+        {
+          name: 'Algorithms',
+          children: [
+            { 
+              name: 'Sorting', 
+              children: [
+                { name: 'Quicksort' },
+                { name: 'Mergesort' },
+                { name: 'Heapsort' },
+                { name: 'Timsort' },
+                { name: 'Counting Sort' },
+                { name: 'Radix Sort' },
+              ]
+            },
+            {
+              name: 'Searching',
+              children: [
+                { name: 'Linear Search' },
+                { name: 'Binary Search' },
+                { name: 'Jump Search' },
+              ]
+            },
+            {
+              name: 'Dynamic Programming',
+              children: [
+                { name: 'Memoization' },
+                { name: 'Tabulation' },
+              ]
+            },
+            { name: 'Greedy Algorithms' },
+            { name: 'Backtracking' },
+            { name: 'Divide and Conquer' },
+          ]
+        }
       ],
     },
   },
@@ -208,7 +223,7 @@ const mindMapsData = [
           name: 'Data Interpretation', 
           children: [
             { name: 'Tables' },
-            { name: 'Bar Graphs' },
+            { name_ 'Bar Graphs' },
             { name: 'Pie Charts' },
             { name: 'Line Graphs' },
           ]
@@ -327,5 +342,3 @@ export default function MindMapsPage() {
     </div>
   );
 }
-
-    
