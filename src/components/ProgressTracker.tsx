@@ -90,7 +90,7 @@ export default function ProgressTracker({ progress, allPlans }: ProgressTrackerP
 
 
   return (
-    <div className="h-full bg-background p-4 flex flex-col gap-6 overflow-y-auto">
+    <div className="h-full p-4 flex flex-col gap-6 overflow-y-auto">
       <Card>
         <CardHeader>
           <CardTitle>Overall Progress</CardTitle>
