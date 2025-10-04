@@ -24,16 +24,16 @@ export default function Header() {
       <div className="flex items-center gap-6 w-full">
         <Link href="/" className="flex items-center gap-2 font-semibold mr-4">
           <Compass className="h-6 w-6 text-primary" />
-          <span className="hidden sm:inline-block">Prep Compass</span>
+          <span className="hidden sm:inline-block font-black text-lg uppercase tracking-wider">Prep Compass</span>
         </Link>
-        <nav className="hidden md:flex items-center gap-5 text-sm font-medium">
+        <nav className="hidden md:flex items-center gap-1 text-sm font-bold uppercase">
           {navItems.map((item) => (
             <Link
               key={item.label}
               href={item.href}
               className={cn(
-                "transition-colors hover:text-foreground",
-                pathname === item.href ? "text-foreground" : "text-muted-foreground"
+                "transition-colors px-4 py-2 rounded-md",
+                pathname === item.href ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-primary/80 hover:text-primary-foreground"
               )}
             >
               {item.label}

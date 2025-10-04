@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { Toaster } from "@/components/ui/toaster";
-import { Roboto } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import AppLayout from '@/components/AppLayout';
 
-const roboto = Roboto({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '700', '900'],
   variable: '--font-sans',
 });
 
@@ -23,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`antialiased font-sans ${roboto.variable} bg-background`}>
+      <body className={`antialiased font-sans ${inter.variable} bg-background`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
