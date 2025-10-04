@@ -72,71 +72,76 @@ const mindMapsData = [
     icon: <Share2 className="h-8 w-8 text-green-400" />,
     description: 'Visualizing how data is organized, managed, and stored for efficient problem-solving.',
     mapData: {
-      name: 'Data Structures',
+      name: 'Data Structures & Algorithms',
       children: [
         {
-          name: 'Arrays',
+          name: 'Data Structures',
           children: [
-            { name: 'Basic Operations' },
-            { name: 'Dynamic Arrays' },
-          ],
-        },
-        {
-          name: 'Strings',
-          children: [
-            { name: 'String Manipulation' },
-            { name: 'Pattern Searching (KMP)' },
-          ],
-        },
-        {
-          name: 'Linked List',
-          children: [
-            { name: 'Singly Linked List' },
-            { name: 'Doubly Linked List' },
-            { name: 'Circular Linked List' },
-          ],
-        },
-        {
-          name: 'Stack',
-          children: [
-            { name: 'LIFO Principle' },
-            { name: 'Implementation (Array, LL)' },
-          ],
-        },
-        {
-          name: 'Queue',
-          children: [
-            { name: 'FIFO Principle' },
-            { name: 'Implementation (Array, LL)' },
-            { name: 'Priority Queue' },
-            { name: 'Deque' },
-          ],
-        },
-        {
-          name: 'Trees',
-          children: [
-            { name: 'Binary Tree' },
-            { name: 'Binary Search Tree (BST)' },
-            { name: 'AVL Tree' },
-            { name: 'Red-Black Tree' },
-            { name: 'Heap', children: [{ name: 'Min-Heap' }, { name: 'Max-Heap' }] },
-            { name: 'Trie' },
-          ],
-        },
-        {
-          name: 'Graphs',
-          children: [
-            { name: 'Representation', children: [{ name: 'Adjacency Matrix' }, { name: 'Adjacency List' }] },
-            { name: 'Traversal', children: [{ name: 'Breadth-First Search (BFS)' }, { name: 'Depth-First Search (DFS)' }] },
-            { name: 'Shortest Path', children: [{ name: 'Dijkstra\'s Algorithm' }, { name: 'Bellman-Ford' }] },
-            { name: 'Minimum Spanning Tree', children: [{ name: 'Prim\'s Algorithm' }, { name: 'Kruskal\'s Algorithm' }] },
-          ],
-        },
-        {
-          name: 'Hashing',
-          children: [
-            { name: 'Hash Functions' },
-            { name: 'Collision Handling' },
+            {
+              name: 'Arrays',
+              children: [
+                { name: 'Basic Operations' },
+                { name: 'Dynamic Arrays' },
+              ],
+            },
+            {
+              name: 'Strings',
+              children: [
+                { name: 'String Manipulation' },
+                { name: 'Pattern Searching (KMP)' },
+              ],
+            },
+            {
+              name: 'Linked List',
+              children: [
+                { name: 'Singly Linked List' },
+                { name: 'Doubly Linked List' },
+                { name: 'Circular Linked List' },
+              ],
+            },
+            {
+              name: 'Stack',
+              children: [
+                { name: 'LIFO Principle' },
+                { name: 'Implementation (Array, LL)' },
+              ],
+            },
+            {
+              name: 'Queue',
+              children: [
+                { name: 'FIFO Principle' },
+                { name: 'Implementation (Array, LL)' },
+                { name: 'Priority Queue' },
+                { name: 'Deque' },
+              ],
+            },
+            {
+              name: 'Trees',
+              children: [
+                { name: 'Binary Tree' },
+                { name: 'Binary Search Tree (BST)' },
+                { name: 'AVL Tree' },
+                { name: 'Red-Black Tree' },
+                { name: 'Heap', children: [{ name: 'Min-Heap' }, { name: 'Max-Heap' }] },
+                { name: 'Trie' },
+              ],
+            },
+            {
+              name: 'Graphs',
+              children: [
+                { name: 'Representation', children: [{ name: 'Adjacency Matrix' }, { name: 'Adjacency List' }] },
+                { name: 'Traversal', children: [{ name: 'Breadth-First Search (BFS)' }, { name: 'Depth-First Search (DFS)' }] },
+                { name: 'Shortest Path', children: [{ name: 'Dijkstra\'s Algorithm' }, { name: 'Bellman-Ford' }] },
+                { name: 'Minimum Spanning Tree', children: [{ name: 'Prim\'s Algorithm' }, { name: 'Kruskal\'s Algorithm' }] },
+              ],
+            },
+            {
+              name: 'Hashing',
+              children: [
+                { name: 'Hash Functions' },
+                { name: 'Collision Handling' },
+              ],
+            },
           ],
         },
         {
@@ -181,52 +186,82 @@ const mindMapsData = [
     icon: <BrainCircuit className="h-8 w-8 text-purple-400" />,
     description: 'Connecting the dots between quantitative, logical, and verbal skills.',
     mapData: {
-      name: 'Aptitude',
+      name: 'Aptitude & Reasoning',
       children: [
-        { 
-          name: 'Quantitative', 
+        {
+          name: 'Core Pillars',
           children: [
-            { name: 'Number System' }, 
-            { name: 'Percentages' }, 
-            { name: 'Profit & Loss' },
-            { name: 'Ratio & Proportion' },
-            { name: 'Time, Speed & Distance' },
-            { name: 'Time & Work' },
-            { name: 'Averages' },
-            { name: 'Mixtures & Alligations' },
-            { name: 'Permutations & Combinations' },
-            { name: 'Probability' }
+            { name: 'Speed & Accuracy' },
+            { name: 'Conceptual Clarity' },
+            { name: 'Problem Identification' },
+          ],
+        },
+        { 
+          name: 'Quantitative Aptitude', 
+          children: [
+            { name: 'Number System', children: [
+              { name: 'Tips', children: [{name: 'Master divisibility rules'}, {name: 'Understand unit digits'}] },
+              { name: 'Formulas', children: [{name: 'Sum of n numbers'}, {name: 'Prime factorization'}] }
+            ]},
+            { name: 'Percentages', children: [
+              { name: 'Tips', children: [{name: 'Memorize fraction to % conversion'}, {name: 'Use successive percentage change formula'}] },
+              { name: 'Identify', children: [{name: 'Look for words like "increase by", "reduction", "% of"'}] }
+            ]},
+            { name: 'Profit & Loss', children: [
+              { name: 'Tips', children: [{name: 'Always calculate on CP unless specified'}, {name: 'Understand markup vs discount'}] },
+              { name: 'Formulas', children: [{name: 'Profit %'}, {name: 'Loss %'}, {name: 'SP = CP * (1 + P%)'}] }
+            ]},
+            { name: 'Time, Speed & Distance', children: [
+              { name: 'Tips', children: [{name: 'Ensure units are consistent'}, {name: 'Average speed formula is tricky'}] },
+              { name: 'Shortcuts', children: [{name: 'Relative speed for trains/boats'}] }
+            ]},
+            { name: 'Time & Work', children: [
+              { name: 'Tips', children: [{name: 'Use the LCM method for efficiency'}, {name: 'Relate work to wages'}] },
+              { name: 'Formulas', children: [{name: 'Work = Rate x Time'}] }
+            ]},
+            { name: 'Permutations & Combinations', children: [
+              { name: 'Identify', children: [{name: 'Permutation = Arrangement (order matters)'}, {name: 'Combination = Selection (order doesn\'t matter)'}] },
+              { name: 'Formulas', children: [{name: 'nPr'}, {name: 'nCr'}] }
+            ]},
           ] 
         },
         { 
           name: 'Logical Reasoning', 
           children: [
-            { name: 'Series & Patterns' }, 
-            { name: 'Blood Relations' }, 
-            { name: 'Coding-Decoding' },
-            { name: 'Seating Arrangement' },
-            { name: 'Puzzles' },
-            { name: 'Syllogism' },
-            { name: 'Direction Sense' },
-            { name: 'Data Sufficiency' }
+            { name: 'Blood Relations', children: [
+              { name: 'Tips', children: [{name: 'Draw a family tree diagram'}] },
+              { name: 'Identify', children: [{name: 'Keywords: "son of", "pointing to a photograph"'}] }
+            ]},
+            { name: 'Coding-Decoding', children: [
+              { name: 'Tricks', children: [{name: 'Write A-Z with numbers 1-26'}, {name: 'Look for patterns: shift, reverse, opposite letters'}] }
+            ]},
+            { name: 'Seating Arrangement', children: [
+              { name: 'Tips', children: [{name: 'Start with the most definitive clue'}, {name: 'Handle "left/right" carefully in circular vs linear'}] }
+            ]},
+            { name: 'Syllogism', children: [
+              { name: 'Tricks', children: [{name: 'Use Venn diagrams'}, {name: 'Understand "Some", "All", "No", "Some not"'}] }
+            ]},
           ] 
         },
         { 
           name: 'Verbal Ability', 
           children: [
-            { name: 'Reading Comprehension' },
-            { name: 'Sentence Completion' },
-            { name: 'Synonyms & Antonyms' },
-            { name: 'Grammar' }
+            { name: 'Reading Comprehension', children: [
+              { name: 'Tips', children: [{name: 'Read the questions first'}, {name: 'Identify the main idea and tone of the passage'}] }
+            ]},
+            { name: 'Sentence Completion', children: [
+              { name: 'Tricks', children: [{name: 'Look for keyword clues (e.g., "although", "because")'}, {name: 'Check for grammatical fit'}] }
+            ]},
+            { name: 'Synonyms & Antonyms', children: [
+              { name: 'Tips', children: [{name: 'Use elimination based on sentence context'}, {name: 'Learn common root words'}] }
+            ]},
           ]
         },
         { 
           name: 'Data Interpretation', 
           children: [
-            { name: 'Tables' },
-            { name: 'Bar Graphs' },
-            { name: 'Pie Charts' },
-            { name: 'Line Graphs' },
+            { name: 'Approach', children: [{name: 'Scan the entire graph/table first'}, {name: 'Approximate calculations to save time'}, {name: 'Pay close attention to units'}] },
+            { name: 'Types', children: [{ name: 'Tables' }, { name: 'Bar Graphs' }, { name: 'Pie Charts' }, { name: 'Line Graphs' }] }
           ]
         }
       ]
