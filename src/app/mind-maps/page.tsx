@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { motion, AnimatePresence } from "framer-motion";
-import { Share2, BrainCircuit, Code, Component, PlusCircle, MinusCircle } from 'lucide-react';
+import { Share2, BrainCircuit, Component, PlusCircle, MinusCircle } from 'lucide-react';
 
 const mindMapsData = [
   {
@@ -9,28 +9,156 @@ const mindMapsData = [
     icon: <Component className="h-8 w-8 text-blue-400" />,
     description: 'Understanding the synergy between MongoDB, Express, React, and Node.js.',
     mapData: {
-      name: 'MERN',
+      name: 'MERN Full Stack Developer',
       children: [
-        { name: 'React', children: [{name: 'Components'}, {name: 'State & Props'}, {name: 'Hooks'}, {name: 'Routing'}] },
-        { name: 'Node.js', children: [{name: 'Event Loop'}, {name: 'NPM'}, {name: 'Async I/O'}, {name: 'Modules'}] },
-        { name: 'Express', children: [{name: 'Middleware'}, {name: 'Routing'}, {name: 'REST APIs'}, {name: 'Error Handling'}] },
-        { name: 'MongoDB', children: [{name: 'Documents & Collections'}, {name: 'Mongoose'}, {name: 'Aggregation'}, {name: 'NoSQL'}] }
+        { 
+          name: 'Basics', 
+          children: [
+            { name: 'HTML' }, 
+            { name: 'CSS' },
+            { name: 'JavaScript' },
+            { name: 'TypeScript' }
+          ] 
+        },
+        { 
+          name: 'Back End', 
+          children: [
+            { name: 'Node.js with Express' },
+            { name: 'MongoDB' },
+            { name: 'Mongoose' }
+          ] 
+        },
+        { 
+          name: 'Front End', 
+          children: [
+            { name: 'Frontend Intermediate', children: [{name: 'JavaScript'}, {name: 'DOM Manipulation'}, {name: 'Tailwind'}] },
+            { name: 'React', children: [{name: 'React Complete Course'}, {name: 'React in TypeScript'}, {name: 'Redux'}] },
+          ] 
+        },
+        {
+          name: 'Advanced',
+          children: [
+            { name: 'Next.js' }
+          ]
+        },
+        {
+          name: 'Most Asked Interview Questions',
+          children: [
+            { name: 'Async behaviour' },
+            { name: 'Normal vs Arrow functions' },
+            { name: 'Promises' },
+            { name: 'async/await' },
+            { name: 'Callback function' },
+            { name: 'Closure' },
+            { name: 'Array methods' },
+            { name: 'Currying' },
+            { name: 'Composition' },
+            { name: 'JavaScript code run' },
+            { name: 'Debouncing and throttling' },
+            { name: 'Prototypal inheritance' },
+            { name: 'Tricky JS questions' },
+            { name: 'React questions' }
+          ]
+        },
+        {
+          name: 'MERN Practice Project'
+        }
       ]
     }
   },
   {
-    title: 'Data Structures',
+    title: 'Data Structures & Algorithms',
     icon: <Share2 className="h-8 w-8 text-green-400" />,
-    description: 'Visualizing how data is organized, managed, and stored.',
+    description: 'Visualizing how data is organized, managed, and stored for efficient problem-solving.',
     mapData: {
-      name: 'Data Structures',
+      name: 'DSA',
       children: [
-        { name: 'Linear', children: [{name: 'Arrays'}, {name: 'Linked Lists'}, {name: 'Stacks'}, {name: 'Queues'}] },
-        { name: 'Non-Linear', children: [{name: 'Trees'}, {name: 'Graphs'}, {name: 'Tries'}, {name: 'Heaps'}] },
-        { name: 'Hash-Based', children: [{name: 'Hash Tables'}, {name: 'Hash Sets'}, {name: 'Hash Maps'}] },
-        { name: 'Interfaces', children: [{name: 'List'}, {name: 'Set'}, {name: 'Map'}, {name: 'Queue'}, {name: 'Deque'}] }
-      ]
-    }
+        {
+          name: 'Arrays & Hashing',
+          children: [
+            { name: 'Two Sum' },
+            { name: 'Contains Duplicate' },
+            { name: 'Valid Anagram' },
+            { name: 'Group Anagrams' },
+            { name: 'Top K Frequent Elements' },
+            { name: 'Product of Array Except Self' },
+          ],
+        },
+        {
+          name: 'Two Pointers',
+          children: [
+            { name: 'Valid Palindrome' },
+            { name: '3Sum' },
+            { name: 'Container With Most Water' },
+          ],
+        },
+        {
+          name: 'Sliding Window',
+          children: [
+            { name: 'Best Time to Buy and Sell Stock' },
+            { name: 'Longest Substring Without Repeating Characters' },
+            { name: 'Minimum Window Substring' },
+          ],
+        },
+        {
+          name: 'Stack',
+          children: [
+            { name: 'Valid Parentheses' },
+            { name: 'Min Stack' },
+            { name: 'Daily Temperatures' },
+          ],
+        },
+        {
+          name: 'Binary Search',
+          children: [
+            { name: 'Search Rotated Sorted Array' },
+            { name: 'Find Minimum in Rotated Sorted Array' },
+            { name: 'Time Based Key-Value Store' },
+          ],
+        },
+        {
+          name: 'Linked List',
+          children: [
+            { name: 'Reverse Linked List' },
+            { name: 'Merge Two Sorted Lists' },
+            { name: 'Linked List Cycle' },
+            { name: 'Remove Nth Node From End of List' },
+          ],
+        },
+        {
+          name: 'Trees',
+          children: [
+            { name: 'Invert Binary Tree' },
+            { name: 'Maximum Depth of Binary Tree' },
+            { name: 'Same Tree' },
+            { name: 'Subtree of Another Tree' },
+            { name: 'Lowest Common Ancestor of a BST' },
+            { name: 'Binary Tree Level Order Traversal' },
+            { name: 'Validate Binary Search Tree' },
+            { name: 'Kth Smallest Element in a BST' },
+          ],
+        },
+        {
+          name: 'Graphs',
+          children: [
+            { name: 'Number of Islands' },
+            { name: 'Clone Graph' },
+            { name: 'Course Schedule' },
+            { name: 'Pacific Atlantic Water Flow' },
+          ],
+        },
+        {
+          name: 'Dynamic Programming',
+          children: [
+            { name: 'Climbing Stairs' },
+            { name: 'Coin Change' },
+            { name: 'Longest Increasing Subsequence' },
+            { name: 'House Robber' },
+            { name: 'Word Break' },
+          ],
+        },
+      ],
+    },
   },
   {
     title: 'Aptitude & Reasoning',
@@ -39,10 +167,52 @@ const mindMapsData = [
     mapData: {
       name: 'Aptitude',
       children: [
-        { name: 'Quantitative', children: [{name: 'Arithmetic'}, {name: 'Algebra'}, {name: 'Geometry'}, {name: 'Number Theory'}] },
-        { name: 'Logical', children: [{name: 'Deductive'}, {name: 'Inductive'}, {name: 'Abductive'}, {name: 'Puzzles'}] },
-        { name: 'Verbal', children: [{name: 'Comprehension'}, {name: 'Grammar'}, {name: 'Vocabulary'}, {name: 'Sentence Structuring'}] },
-        { name: 'Data', children: [{name: 'Interpretation'}, {name: 'Sufficiency'}, {name: 'Analysis'}] }
+        { 
+          name: 'Quantitative', 
+          children: [
+            { name: 'Number System' }, 
+            { name: 'Percentages' }, 
+            { name: 'Profit & Loss' },
+            { name: 'Ratio & Proportion' },
+            { name: 'Time, Speed & Distance' },
+            { name: 'Time & Work' },
+            { name: 'Averages' },
+            { name: 'Mixtures & Alligations' },
+            { name: 'Permutations & Combinations' },
+            { name: 'Probability' }
+          ] 
+        },
+        { 
+          name: 'Logical Reasoning', 
+          children: [
+            { name: 'Series & Patterns' }, 
+            { name: 'Blood Relations' }, 
+            { name: 'Coding-Decoding' },
+            { name: 'Seating Arrangement' },
+            { name: 'Puzzles' },
+            { name: 'Syllogism' },
+            { name: 'Direction Sense' },
+            { name: 'Data Sufficiency' }
+          ] 
+        },
+        { 
+          name: 'Verbal Ability', 
+          children: [
+            { name: 'Reading Comprehension' },
+            { name: 'Sentence Completion' },
+            { name: 'Synonyms & Antonyms' },
+            { name: 'Grammar' }
+          ]
+        },
+        { 
+          name: 'Data Interpretation', 
+          children: [
+            { name: 'Tables' },
+            { name: 'Bar Graphs' },
+            { name: 'Pie Charts' },
+            { name: 'Line Graphs' },
+          ]
+        }
       ]
     }
   }
@@ -85,7 +255,7 @@ const Node = ({ node, level = 0 }: { node: any, level?: number }) => {
         onClick={toggleOpen}
         className={`flex items-center gap-2 p-2 px-4 rounded-lg cursor-pointer transition-colors duration-200
         ${isCenter
-            ? 'bg-primary text-primary-foreground text-lg font-bold shadow-lg'
+            ? 'bg-primary/10 border-2 border-primary/20 text-primary text-lg font-bold shadow-lg'
             : `bg-card border text-card-foreground font-medium shadow-sm hover:bg-accent`
         }`}
       >
@@ -105,8 +275,8 @@ const Node = ({ node, level = 0 }: { node: any, level?: number }) => {
             exit={{ height: 0, opacity: 0 }}
             className="relative flex flex-col items-start gap-4 pl-8 border-l-2 border-dashed border-border"
           >
-            {node.children.map((child: any) => (
-              <Node key={child.name} node={child} level={level + 1} />
+            {node.children.map((child: any, index: number) => (
+              <Node key={child.name + index} node={child} level={level + 1} />
             ))}
           </motion.div>
         )}
@@ -157,3 +327,5 @@ export default function MindMapsPage() {
     </div>
   );
 }
+
+    
